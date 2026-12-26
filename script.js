@@ -1,226 +1,133 @@
-// ======================
-// Mobile Menu
-// ======================
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-const menu = document.querySelector(".menu-toggle");
-const nav = document.querySelector("nav");
-
-if (menu && nav) {
-    menu.addEventListener("click", () => {
-        nav.classList.toggle("active");
-    });
+// قائمة الموبايل
+const menu = $(".menu"), nav = $(".top nav");
+function setMenu(open) {
+  nav.classList.toggle("open", open);
+  menu.setAttribute("aria-expanded", open);
 }
+menu.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
+nav.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
 
-// ======================
-// Scroll To Top
-// ======================
+// لوحة المحل التفاعلية: صورة لوحتنا الحقيقية، ويحل اسم الزائر محل اسمنا
+const scene = $("#scene"), text = $("#sign-text"), plane = $("#plane"), blank = $("#blank"),
+      nameBox = $("#shop-name"), light = $("#light"), order = $("#order"), looks = $$(".looks button");
+let dx = -.6, dy = 1, tick = 0;
 
-const topBtn = document.querySelector(".scroll-top");
-
-if (topBtn) {
-    window.addEventListener("scroll", () => {
-
-        if (window.scrollY > 400) {
-            topBtn.classList.add("show");
-        } else {
-            topBtn.classList.remove("show");
-        }
-
-    });
+// سماكة الأحرف بحافة ذهبية مثل لوحتنا، وتتبع اتجاه المؤشر
+function depth() {
+  tick = 0;
+  const s = parseFloat(text.style.fontSize || 100) / 150;
+  text.style.textShadow = Array.from({ length: 7 }, (_, i) =>
+    `${(dx * (i + 1) * s).toFixed(2)}px ${(dy * (i + 1) * s).toFixed(2)}px 0 ${i < 3 ? "#D9B236" : "#7C6118"}`
+  ).join() + `, ${dx * 11 * s}px ${dy * 13 * s}px ${10 * s}px rgb(0 15 30/.55)`;
 }
-
-// ======================
-// Counter Animation
-// ======================
-
-const counters = document.querySelectorAll(".counter");
-
-if (counters.length > 0) {
-
-    const observer = new IntersectionObserver((entries) => {
-
-        entries.forEach((entry) => {
-
-            if (entry.isIntersecting) {
-
-                const counter = entry.target;
-
-                const target = Number(counter.dataset.target);
-                const suffix = counter.dataset.suffix || "";
-
-                let current = 0;
-                const step = Math.max(1, Math.ceil(target / 100));
-
-                function updateCounter() {
-
-                    current += step;
-
-                    if (current < target) {
-
-                        counter.textContent = current + suffix;
-                        requestAnimationFrame(updateCounter);
-
-                    } else {
-
-                        counter.textContent = target + suffix;
-
-                    }
-
-                }
-
-                updateCounter();
-                observer.unobserve(counter);
-
-            }
-
-        });
-
-    });
-
-    counters.forEach(counter => observer.observe(counter));
-
+// الخط يكبر ويصغر ليملأ اللوحة
+function fit() {
+  plane.style.transform = `scale(${scene.clientWidth / 1600})`;
+  text.style.fontSize = "100px";
+  text.style.fontSize = Math.min(910 / (text.offsetWidth || 1), 1.75) * 100 + "px";
+  depth();
 }
+// صورة اللوحة الفارغة تُحمّل فقط عند بدء التجربة
+function loadBlank() {
+  if (blank.src) return;
+  blank.src = scene.clientWidth * devicePixelRatio > 900 ? "assets/sign-blank.webp" : "assets/sign-blank-s.webp";
+}
+function update() {
+  const name = nameBox.value.trim(), look = looks.find(b => b.getAttribute("aria-pressed") === "true");
+  const lit = light.getAttribute("aria-checked") === "true", custom = !!name || look.dataset.look !== "teal";
+  if (custom) loadBlank();
+  text.textContent = name || "اسم محلك";
+  scene.dataset.look = look.dataset.look;
+  scene.classList.toggle("custom", custom);
+  scene.classList.toggle("lit", lit);
+  blank.hidden = !custom;
+  fit();
+  order.href = "https://wa.me/963995500610?text=" + encodeURIComponent(name
+    ? `مرحباً، أرغب بلوحة لمحلي باسم "${name}"، لون اللوحة: ${look.getAttribute("aria-label")}، ${lit ? "مع إضاءة" : "بدون إضاءة"}.`
+    : "مرحباً، أرغب بعرض سعر للوحة محل.");
+}
+nameBox.addEventListener("focus", loadBlank);
+nameBox.addEventListener("input", update);
+looks.forEach(b => b.addEventListener("click", () => {
+  looks.forEach(x => x.setAttribute("aria-pressed", x === b));
+  update();
+}));
+light.addEventListener("click", () => {
+  light.setAttribute("aria-checked", light.getAttribute("aria-checked") !== "true");
+  update();
+});
+$("#try").addEventListener("submit", e => { e.preventDefault(); nameBox.blur(); });
+$(".hero").addEventListener("pointermove", e => {
+  const r = scene.getBoundingClientRect();
+  dx = Math.max(-1.6, Math.min(1.6, (r.left + r.width / 2 - e.clientX) / r.width * 2.6));
+  dy = Math.max(.4, Math.min(1.6, 1.3 - (e.clientY - r.top) / r.height * .8));
+  tick ||= requestAnimationFrame(depth);
+});
+new ResizeObserver(fit).observe(scene);
+document.fonts?.ready.then(fit);
+update();
 
+// زر واتساب العائم يظهر بعد تجاوز الواجهة، حتى لا يغطي زر الطلب
+new IntersectionObserver(([e]) => $(".wa").classList.toggle("away", e.isIntersecting)).observe($("#try"));
 
+const items = $$(".item");
 
-// ======================
-// EmailJS Contact Form
-// ======================
-
-emailjs.init({
-    publicKey: "_U9ZlKq8h-5-IMELy"
+// عارض الصور
+const box = $("#viewer"), pic = $("img", box);
+let now = 0;
+function show(n) {
+  const list = items;
+  now = (n + list.length) % list.length;
+  const img = $("img", list[now]);
+  pic.src = $("button", list[now]).dataset.full;
+  pic.alt = img.alt;
+  $("b", box).textContent = $("b", list[now]).textContent;
+  $("span", box).textContent = $("figcaption span", list[now]).textContent;
+}
+items.forEach(i => $("button", i).addEventListener("click", () => {
+  show(items.indexOf(i));
+  box.showModal();
+}));
+$(".next", box).addEventListener("click", () => show(now + 1));
+$(".prev", box).addEventListener("click", () => show(now - 1));
+$(".close", box).addEventListener("click", () => box.close());
+$(".pic", box).addEventListener("click", e => { if (e.target !== pic) box.close(); });
+box.addEventListener("keydown", e => {
+  if (e.key === "ArrowLeft") show(now + 1);
+  if (e.key === "ArrowRight") show(now - 1);
 });
 
-
-const contactForm = document.getElementById("contact-form");
-
-if (contactForm) {
-
-    contactForm.addEventListener("submit", function (e) {
-
-        e.preventDefault();
-
-        emailjs.sendForm(
-            "service_4z551gs",
-            "template_j7ytvkd",
-            this
-        )
-        .then(() => {
-
-            alert("تم إرسال الرسالة بنجاح ✅");
-            contactForm.reset();
-
-        })
-        .catch((error) => {
-
-            console.error(error);
-            alert("حدث خطأ أثناء الإرسال:\n" + (error.text || JSON.stringify(error)));
-
-        });
-
-    });
-
-}
-document.querySelectorAll('a[href^="#"]').forEach(link => {
-
-    link.addEventListener("click", function (e) {
-
-        e.preventDefault();
-
-        const target = document.querySelector(this.getAttribute("href"));
-
-        if (target) {
-            target.scrollIntoView({
-                behavior: "smooth"
-            });
-
-            history.replaceState(null, "", window.location.pathname);
-        }
-
-        if (nav) {
-            nav.classList.remove("active");
-        }
-
-    });
-
+// نموذج التواصل (EmailJS، تُحمّل المكتبة عند الحاجة فقط)
+let mailer;
+const loadMailer = () => mailer ||= new Promise((ok, no) => {
+  const js = document.createElement("script");
+  js.src = "https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js";
+  js.onload = ok;
+  js.onerror = () => { mailer = null; no(new Error("EmailJS")); };
+  document.head.append(js);
 });
-topBtn.addEventListener("click", e => {
-    e.preventDefault();
-
-    window.scrollTo({
-        top:0,
-        behavior:"smooth"
-    });
+const form = $("#contact-form"), status = $("#form-status"), send = $("button", form);
+form.addEventListener("focusin", () => loadMailer().catch(() => {}), { once: true });
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  send.disabled = true;
+  status.className = "";
+  status.textContent = "جارٍ إرسال الرسالة…";
+  try {
+    await loadMailer();
+    emailjs.init({ publicKey: "_U9ZlKq8h-5-IMELy" });
+    await emailjs.sendForm("service_4z551gs", "template_j7ytvkd", form);
+    form.reset();
+    status.textContent = "وصلتنا رسالتك، وسنتواصل معك قريباً.";
+  } catch (err) {
+    console.error(err);
+    status.className = "bad";
+    status.textContent = "لم تُرسل الرسالة. أعد المحاولة أو راسلنا على واتساب.";
+  } finally {
+    send.disabled = false;
+  }
 });
-
-new Swiper(".portfolioSwiper", {
-    loop: true,
-    autoplay: false,
-
-    allowTouchMove: true,
-    simulateTouch: false,
-
-    slidesPerView: 5,
-    spaceBetween: 5,
-
-    navigation: {
-        nextEl: ".portfolio-next",
-        prevEl: ".portfolio-prev"
-    }
-});
-
-new Swiper(".partnersSwiper",{
-    loop:true,
-    autoplay:false,
-    allowTouchMove:true,
-    slidesPerView:5,
-    spaceBetween:40,
-    navigation:{
-        nextEl:".partners-next",
-        prevEl:".partners-prev"
-    },
-    breakpoints:{
-        0:{
-            slidesPerView:1,
-            spaceBetween:20
-        },
-        768:{
-            slidesPerView:3,
-            spaceBetween:30
-        },
-        1024:{
-            slidesPerView:5,
-            spaceBetween:40
-        }
-    }
-});
-// ======================
-// Portfolio Lightbox
-// ======================
-
-const lightbox = document.getElementById("lightbox");
-const lightboxImg = document.getElementById("lightbox-img");
-const closeBtn = document.querySelector(".close");
-
-if (lightbox && lightboxImg && closeBtn) {
-
-    document.addEventListener("click", function (e) {
-
-        const img = e.target.closest(".portfolio .swiper-slide img");
-
-        if (!img) return;
-
-        lightbox.classList.add("show");
-        lightboxImg.src = img.src;
-    });
-
-    closeBtn.addEventListener("click", function () {
-        lightbox.classList.remove("show");
-    });
-
-    lightbox.addEventListener("click", function (e) {
-        if (e.target === lightbox) {
-            lightbox.classList.remove("show");
-        }
-    });
-}
