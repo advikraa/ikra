@@ -131,3 +131,8 @@ form.addEventListener("submit", async e => {
     send.disabled = false;
   }
 });
+
+// زر العودة إلى الأعلى يظهر بعد تجاوز الواجهة
+const toTop = $(".to-top");
+new IntersectionObserver(([e]) => toTop.classList.toggle("show", !e.isIntersecting)).observe($(".hero"));
+toTop.addEventListener("click", () => scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" }));
