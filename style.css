@@ -198,3 +198,12 @@ dialog button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-wi
   .partners img{height:60px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ترتيب الأعمال وزر العودة إلى الأعلى */
+.w3{grid-column:span 3}.w4{grid-column:span 4}.w5{grid-column:span 5}
+.item img,.w4 img{height:clamp(250px,29vw,390px)}
+.to-top{position:fixed;z-index:15;inset-inline-start:20px;bottom:23px;width:52px;height:52px;border:2px solid var(--gold);border-radius:6px;background:var(--green);color:var(--gold);display:grid;place-items:center;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s,background .2s}
+.to-top.show{opacity:1;visibility:visible}
+.to-top:hover{background:var(--green-deep)}
+.to-top svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:600px){.grid .item{grid-column:span 6}.grid .full{grid-column:span 12}.item img,.w4 img{height:auto;aspect-ratio:3/4}.full img{aspect-ratio:4/3}}
