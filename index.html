@@ -84,30 +84,58 @@
 <section class="hero" id="home">
   <div class="wrap">
     <div class="say">
-      <h1>اكتب اسم محلك وشاهد لوحتك</h1>
+      <h1>اكتب اسم محلك وشاهد هويتك كاملة</h1>
       <p>اقرأ للدعاية والإعلان والطباعة، في دمشق وغازي عنتاب. نصمّم لوحتك وهويتك ومطبوعاتك، وننفّذها حتى التركيب.</p>
     </div>
     <div class="frame">
       <div class="scene start" id="scene" data-look="teal">
+        <div class="track" id="track" tabindex="0" aria-label="هويتك على المنتجات، اسحب للتنقل">
+          <section class="slide sign" data-item="لوحة المحل" aria-label="لوحة المحل">
         <img src="assets/sign.webp" srcset="assets/sign-s.webp 760w, assets/sign.webp 1280w" sizes="(max-width:980px) 94vw, 54vw" width="1280" height="768" alt="لوحة اقرأ المضيئة على واجهة مقرّنا في دمشق" fetchpriority="high">
         <img class="blank" id="blank" alt="" hidden>
         <div class="tint"></div>
-        <div class="plane" id="plane"><div class="face"><span id="sign-text" dir="auto"></span></div></div>
+        <div class="plane signplane"><div class="f3 board" style="width:1200px;height:330px;transform:matrix3d(0.929579,-0.065094,0,-3.84128e-05,-0.32089,0.82049,0,-0.000429067,0,0,1,0,178,246,0,1)"><i class="pat"></i><i class="edge"></i><div class="lock row" data-w="1040" data-h="232"><i class="ico"></i><span class="tx"><b class="nm" dir="auto" id="sign-text"></b><small class="tg"></small></span></div></div></div>
         <div class="off"></div>
-        <div class="shine"></div>
         <button class="pull" type="button" aria-label="أطفئ لوحة المحل أو أضئها"></button>
+          </section>
+          <section class="slide" data-item="بطاقة العمل" aria-label="بطاقة العمل">
+            <img data-src="assets/mock-card" width="1200" height="720" alt="">
+            <div class="plane"><div class="clip"><div class="f3 card" style="width:1000px;height:620px;transform:matrix3d(0.87833,-0.0285818,0,2.01067e-06,0.0355356,0.889788,0,5.47576e-06,0,0,1,0,283,237,0,1)"><i class=pat></i><i class=slab></i><div class="lock row" data-w="560" data-h="250"><i class="ico"></i><span class="tx"><b class="nm" dir="auto"></b><small class="tg"></small></span></div><span class=info><i>الهاتف</i><i>العنوان</i><i>الموقع</i></span><i class=corner></i></div></div></div>
+          </section>
+          <section class="slide" data-item="الكيس والكاسة" aria-label="الكيس والكاسة">
+            <img data-src="assets/mock-bag" width="1200" height="720" alt="">
+            <div class="plane"><div class="f3 bag" style="width:1000px;height:1250px;transform:matrix3d(0.490646,-0.00592496,0,0.000143479,0.124181,0.394345,0,5.6628e-05,0,0,1,0,790.297,439.892,0,1)"><i class="wave"><i class="pat"></i></i><div class="lock col ring" data-w="700" data-h="640"><i class="ico"></i><span class="tx"><b class="nm" dir="auto"></b><small class="tg"></small></span></div></div><div class="f3 cup" style="width:1000px;height:1100px;transform:matrix3d(0.226554,0.00292908,0,8.0216e-06,0.174177,0.446256,0,0.000251185,0,0,1,0,603.774,636.119,0,1)"><i class="sleeve"><i class="pat"></i></i><div class="lock col" data-w="760" data-h="520"><i class="ico"></i><span class="tx"><b class="nm" dir="auto"></b><small class="tg"></small></span></div><i class="round"></i></div></div>
+          </section>
+          <section class="slide" data-item="الكوب" aria-label="الكوب">
+            <img data-src="assets/mock-mug" width="1200" height="720" alt="">
+            <div class="plane"><div class="f3 mug" style="width:1000px;height:1300px;transform:matrix3d(0.492397,0.00605143,0,-4.38285e-05,-0.00738754,0.492931,0,4.6474e-06,0,0,1,0,337.553,72.3327,0,1)"><svg class="rings" viewBox="0 0 1000 1300" preserveAspectRatio="none"><path d="M0 1015Q500 1110 1000 1015V1150Q500 1245 0 1150Z"/><path class="g" d="M0 975Q500 1070 1000 975V993Q500 1088 0 993Z"/><path class="g" d="M0 172Q500 214 1000 172V188Q500 230 0 188Z"/></svg><div class="lock col ring" data-w="800" data-h="600"><i class="ico"></i><span class="tx"><b class="nm" dir="auto"></b><small class="tg"></small></span></div></div></div>
+          </section>
+          <section class="slide" data-item="سيارة التوصيل" aria-label="سيارة التوصيل">
+            <img data-src="assets/mock-car" width="1200" height="720" alt="">
+            <div class="plane"><div class="wrapc"><i class="pat"></i></div><i class="paint car2"></i><div class="f3 car" style="width:1000px;height:300px;transform:matrix3d(0.465,-0.008,0,0,0,0.5,0,0,0,0,1,0,470,470,0,1)"><div class="lock row" data-w="960" data-h="290"><i class="ico"></i><span class="tx"><b class="nm" dir="auto"></b><small class="tg"></small></span></div></div></div>
+          </section>
+        </div>
+        <div class="shine"></div>
+      </div>
+      <div class="things" role="group" aria-label="اختر المنتج">
+        <button type="button" aria-pressed="true">لوحة</button>
+        <button type="button" aria-pressed="false">بطاقة</button>
+        <button type="button" aria-pressed="false">تغليف</button>
+        <button type="button" aria-pressed="false">كوب</button>
+        <button type="button" aria-pressed="false">سيارة</button>
       </div>
     </div>
     <form class="try" id="try">
       <label for="shop-name">اسم المحل</label>
       <input id="shop-name" type="text" maxlength="22" autocomplete="off" placeholder="مثال: مخبز الشام">
+      <div class="kinds" id="kinds" role="group" aria-label="نوع النشاط"></div>
       <div class="fonts" role="group" aria-label="شكل الأحرف">
         <button type="button" data-font="raised" aria-pressed="true">أحرف بارزة</button>
         <button type="button" data-font="neon" aria-pressed="false">نيون</button>
         <button type="button" data-font="gold" aria-pressed="false">ذهبي</button>
       </div>
       <div class="row">
-        <div class="looks" role="group" aria-label="لون اللوحة">
+        <div class="looks" role="group" aria-label="لون الهوية">
           <button type="button" data-look="teal" aria-pressed="true" aria-label="أزرق مخضر"></button>
           <button type="button" data-look="red" aria-pressed="false" aria-label="أحمر"></button>
           <button type="button" data-look="green" aria-pressed="false" aria-label="أخضر"></button>
@@ -115,7 +143,7 @@
         </div>
         <button type="button" class="switch" id="light" role="switch" aria-checked="true"><span></span>الإضاءة</button>
       </div>
-      <a class="btn" id="order" href="https://wa.me/963995500610?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%D9%83%D9%85." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.200-1.400A10 10 0 1 0 12 2zm0 18.200c-1.500 0-3-.4-4.200-1.200l-.3-.2-3.100.8.8-3-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-2.300-.9-3.700-3-.1-.3 0-.4.1-.5l.6-.7c.1-.2.1-.3 0-.5l-.8-1.900c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.300-.8.8-1 1.900-.6 3 .5 1.300 2 3.700 4.600 4.900 1.900.8 2.500.7 3.100.6.700-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.2-1.200-.1-.1-.3-.2-.5-.3z"/></svg>اطلب هذه اللوحة على واتساب</a>
+      <a class="btn" id="order" href="https://wa.me/963995500610?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%D9%83%D9%85." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.200-1.400A10 10 0 1 0 12 2zm0 18.200c-1.500 0-3-.4-4.200-1.200l-.3-.2-3.100.8.8-3-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-2.300-.9-3.700-3-.1-.3 0-.4.1-.5l.6-.7c.1-.2.1-.3 0-.5l-.8-1.900c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.300-.8.8-1 1.900-.6 3 .5 1.300 2 3.700 4.600 4.900 1.900.8 2.500.7 3.100.6.700-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.2-1.200-.1-.1-.3-.2-.5-.3z"/></svg>اطلب هويتك على واتساب</a>
     </form>
   </div>
 </section>
@@ -176,12 +204,12 @@
     <div>
       <h2>خدماتنا</h2>
       <ul>
-        <li><h3>اللوحات الإعلانية</h3><p>لوحات داخلية وخارجية بمختلف المقاسات، من الأحرف البارزة إلى اللوحات المضيئة.</p></li>
-        <li><h3>الطباعة الرقمية</h3><p>طباعة بقياسات عريضة على الفينيل والبنر والرول أب بجودة عالية.</p></li>
-        <li><h3>الهوية البصرية</h3><p>تصميم الشعارات والهوية الكاملة للشركات والمحلات.</p></li>
-        <li><h3>تصميم العبوات والتغليف</h3><p>علب، أكياس، وملصقات منتجات غذائية واستهلاكية جاهزة للطباعة.</p></li>
-        <li><h3>المطبوعات</h3><p>بروشورات، كتالوجات، بطاقات عمل، دفاتر، وملصقات.</p></li>
-        <li><h3>تصميم المعارض</h3><p>تصميم وتنفيذ أجنحة المعارض والستاندات بما يعكس علامتك التجارية.</p></li>
+        <li><h3><i class="sico" data-s="sign"></i>اللوحات الإعلانية</h3><p>لوحات داخلية وخارجية بمختلف المقاسات، من الأحرف البارزة إلى اللوحات المضيئة.</p></li>
+        <li><h3><i class="sico" data-s="print"></i>الطباعة الرقمية</h3><p>طباعة بقياسات عريضة على الفينيل والبنر والرول أب بجودة عالية.</p></li>
+        <li><h3><i class="sico" data-s="brand"></i>الهوية البصرية</h3><p>تصميم الشعارات والهوية الكاملة للشركات والمحلات.</p></li>
+        <li><h3><i class="sico" data-s="box"></i>تصميم العبوات والتغليف</h3><p>علب، أكياس، وملصقات منتجات غذائية واستهلاكية جاهزة للطباعة.</p></li>
+        <li><h3><i class="sico" data-s="paper"></i>المطبوعات</h3><p>بروشورات، كتالوجات، بطاقات عمل، دفاتر، وملصقات.</p></li>
+        <li><h3><i class="sico" data-s="stand"></i>تصميم المعارض</h3><p>تصميم وتنفيذ أجنحة المعارض والستاندات بما يعكس علامتك التجارية.</p></li>
       </ul>
     </div>
     <figure>
