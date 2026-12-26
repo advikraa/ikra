@@ -94,11 +94,18 @@
         <div class="tint"></div>
         <div class="plane" id="plane"><div class="face"><span id="sign-text" dir="auto"></span></div></div>
         <div class="off"></div>
+        <div class="shine"></div>
+        <button class="pull" type="button" aria-label="أطفئ لوحة المحل أو أضئها"></button>
       </div>
     </div>
     <form class="try" id="try">
       <label for="shop-name">اسم المحل</label>
       <input id="shop-name" type="text" maxlength="22" autocomplete="off" placeholder="مثال: مخبز الشام">
+      <div class="fonts" role="group" aria-label="شكل الأحرف">
+        <button type="button" data-font="raised" aria-pressed="true">أحرف بارزة</button>
+        <button type="button" data-font="neon" aria-pressed="false">نيون</button>
+        <button type="button" data-font="gold" aria-pressed="false">ذهبي</button>
+      </div>
       <div class="row">
         <div class="looks" role="group" aria-label="لون اللوحة">
           <button type="button" data-look="teal" aria-pressed="true" aria-label="أزرق مخضر"></button>
