@@ -16,12 +16,21 @@ const scene = $("#scene"), text = $("#sign-text"), plane = $("#plane"), blank = 
       nameBox = $("#shop-name"), light = $("#light"), order = $("#order"), looks = $$(".looks button");
 let dx = -.6, dy = 1, tick = 0;
 
-// سماكة الأحرف بحافة ذهبية مثل لوحتنا، وتتبع اتجاه المؤشر
+// شكل الأحرف: بارزة بحافة ذهبية مثل لوحتنا، أو نيون، أو ذهبية. الظل يتبع اتجاه المؤشر
+const fonts = $$(".fonts button"), calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
+const pressed = list => list.find(b => b.getAttribute("aria-pressed") === "true");
+const glows = { teal: "#19C8FF", red: "#FF2B4E", green: "#2BFF88", purple: "#C04BFF" };
 function depth() {
   tick = 0;
-  const s = parseFloat(text.style.fontSize || 100) / 150;
+  const s = parseFloat(text.style.fontSize || 100) / 150, kind = pressed(fonts).dataset.font;
+  if (kind === "neon") {
+    const c = glows[scene.dataset.look];
+    text.style.textShadow = [3, 9, 20, 42, 70].map(r => `0 0 ${r * s}px ${c}`).join();
+    return;
+  }
+  const edge = kind === "gold" ? ["#B98514", "#5E3F06"] : ["#D9B236", "#7C6118"];
   text.style.textShadow = Array.from({ length: 7 }, (_, i) =>
-    `${(dx * (i + 1) * s).toFixed(2)}px ${(dy * (i + 1) * s).toFixed(2)}px 0 ${i < 3 ? "#D9B236" : "#7C6118"}`
+    `${(dx * (i + 1) * s).toFixed(2)}px ${(dy * (i + 1) * s).toFixed(2)}px 0 ${edge[i < 3 ? 0 : 1]}`
   ).join() + `, ${dx * 11 * s}px ${dy * 13 * s}px ${10 * s}px rgb(0 15 30/.55)`;
 }
 // الخط يكبر ويصغر ليملأ اللوحة
@@ -37,39 +46,85 @@ function loadBlank() {
   blank.src = scene.clientWidth * devicePixelRatio > 900 ? "assets/sign-blank.webp" : "assets/sign-blank-s.webp";
 }
 function update() {
-  const name = nameBox.value.trim(), look = looks.find(b => b.getAttribute("aria-pressed") === "true");
-  const lit = light.getAttribute("aria-checked") === "true", custom = !!name || look.dataset.look !== "teal";
+  const name = nameBox.value.trim(), look = pressed(looks), font = pressed(fonts);
+  const lit = light.getAttribute("aria-checked") === "true", custom = !!name || look.dataset.look !== "teal" || font.dataset.font !== "raised";
   if (custom) loadBlank();
   text.textContent = name || "اسم محلك";
+  text.dataset.font = font.dataset.font;
   scene.dataset.look = look.dataset.look;
   scene.classList.toggle("custom", custom);
   scene.classList.toggle("lit", lit);
   blank.hidden = !custom;
   fit();
   order.href = "https://wa.me/963995500610?text=" + encodeURIComponent(name
-    ? `مرحباً، أرغب بلوحة لمحلي باسم "${name}"، لون اللوحة: ${look.getAttribute("aria-label")}، ${lit ? "مع إضاءة" : "بدون إضاءة"}.`
+    ? `مرحباً، أرغب بلوحة لمحلي باسم "${name}"، شكل الأحرف: ${font.textContent}، لون اللوحة: ${look.getAttribute("aria-label")}، ${lit ? "مع إضاءة" : "بدون إضاءة"}.`
     : "مرحباً، أرغب بعرض سعر للوحة محل.");
 }
+const press = (list, b) => list.forEach(x => x.setAttribute("aria-pressed", x === b));
+const flip = () => light.setAttribute("aria-checked", light.getAttribute("aria-checked") !== "true");
+
+// عرض تلقائي قصير: تُكتب أسماء على اللوحة ثم تعود لوحتنا. يتوقف عند أول تفاعل
+const wait = ms => new Promise(r => setTimeout(r, ms));
+let demo = !calm;
+async function playDemo() {
+  await wait(2200);
+  if (!demo) return;
+  loadBlank();
+  await blank.decode().catch(() => {});
+  for (const [name, look, font] of [["مخبز الشام", 1, 0], ["كافيه ياسمين", 3, 1], ["مجوهرات النور", 2, 2]]) {
+    if (!demo) return;
+    press(looks, looks[look]); press(fonts, fonts[font]);
+    for (let i = 1; i <= name.length; i++) {
+      if (!demo) return;
+      nameBox.value = name.slice(0, i);
+      update();
+      text.classList.add("typing");
+      await wait(95);
+    }
+    text.classList.remove("typing");
+    await wait(1700);
+  }
+  if (demo) stopDemo();
+}
+function stopDemo() {
+  if (!demo) return;
+  demo = false;
+  text.classList.remove("typing");
+  nameBox.value = "";
+  press(looks, looks[0]); press(fonts, fonts[0]);
+  update();
+}
+for (const type of ["pointerdown", "focusin", "keydown"]) $(".hero").addEventListener(type, stopDemo, true);
+
 nameBox.addEventListener("focus", loadBlank);
 nameBox.addEventListener("input", update);
-looks.forEach(b => b.addEventListener("click", () => {
-  looks.forEach(x => x.setAttribute("aria-pressed", x === b));
-  update();
-}));
-light.addEventListener("click", () => {
-  light.setAttribute("aria-checked", light.getAttribute("aria-checked") !== "true");
-  update();
-});
+for (const list of [looks, fonts]) list.forEach(b => b.addEventListener("click", () => { press(list, b); update(); }));
+light.addEventListener("click", () => { flip(); update(); });
+$(".pull").addEventListener("click", () => { flip(); update(); });
 $("#try").addEventListener("submit", e => { e.preventDefault(); nameBox.blur(); });
 $(".hero").addEventListener("pointermove", e => {
   const r = scene.getBoundingClientRect();
   dx = Math.max(-1.6, Math.min(1.6, (r.left + r.width / 2 - e.clientX) / r.width * 2.6));
   dy = Math.max(.4, Math.min(1.6, 1.3 - (e.clientY - r.top) / r.height * .8));
+  const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+  if (!calm && e.pointerType === "mouse") {
+    scene.style.setProperty("--ry", (Math.max(-1, Math.min(2, x)) - .5) * 9 + "deg");
+    scene.style.setProperty("--rx", (.5 - Math.max(0, Math.min(1, y))) * 8 + "deg");
+  }
+  scene.style.setProperty("--mx", x * 100 + "%");
+  scene.style.setProperty("--my", y * 100 + "%");
+  scene.classList.toggle("hovering", x > 0 && x < 1 && y > 0 && y < 1);
   tick ||= requestAnimationFrame(depth);
+});
+$(".hero").addEventListener("pointerleave", () => {
+  scene.classList.remove("hovering");
+  scene.style.setProperty("--rx", "0deg");
+  scene.style.setProperty("--ry", "0deg");
 });
 new ResizeObserver(fit).observe(scene);
 document.fonts?.ready.then(fit);
 update();
+playDemo();
 
 // زر واتساب العائم يظهر بعد تجاوز الواجهة، حتى لا يغطي زر الطلب
 new IntersectionObserver(([e]) => $(".wa").classList.toggle("away", e.isIntersecting)).observe($("#try"));
