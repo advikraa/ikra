@@ -1,0 +1,200 @@
+/* اقرأ للدعاية والإعلان والطباعة
+   الألوان من الشعار: أخضر عميق + ذهبي. العنصر المميز: لوحة المحل التفاعلية. */
+:root{
+  --green:#033C3C; --green-deep:#022B2B; --teal:#0E6E7E; --gold:#D4AA2A;
+  --paper:#fff; --mist:#EAF0EE; --ink:#0B2727; --soft:#476060; --line:#CBD8D4;
+  --display:"Alexandria",Tahoma,sans-serif; --body:"Alexandria",Tahoma,sans-serif;
+  --pad:clamp(20px,5vw,72px);
+}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.85 var(--body);overflow-x:clip}
+[hidden]{display:none!important}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);line-height:1.3;font-weight:700;text-wrap:balance}
+h2{font-size:clamp(30px,4.4vw,50px)}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1320px;margin-inline:auto;padding-inline:var(--pad)}
+.skip{position:absolute;inset-inline-start:-9999px}
+.skip:focus{inset-inline-start:16px;top:12px;z-index:100;background:#fff;padding:10px 16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:10px 26px;border:0;border-radius:4px;background:var(--gold);color:var(--green-deep);font:600 17px/1.4 var(--display);text-decoration:none;cursor:pointer;transition:background .2s}
+.btn:hover{background:#E8C24A}
+.btn svg{width:22px;height:22px;fill:currentColor}
+.link{font-weight:600;text-underline-offset:7px;text-decoration-thickness:2px;text-decoration-color:var(--gold)}
+
+/* الترويسة */
+.top{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:32px;height:76px}
+.top .logo img{width:auto;height:46px}
+.top nav{display:flex;gap:30px;margin-inline-start:auto}
+.top nav a{font:500 16px var(--display);text-decoration:none;padding:10px 0;border-bottom:3px solid transparent}
+.top nav a:hover{border-color:var(--gold)}
+.top .btn{min-height:46px;padding:6px 20px;font-size:16px}
+.menu{display:none;width:46px;height:46px;border:0;background:none;cursor:pointer;padding:12px 10px}
+.menu span,.menu span::before,.menu span::after{content:"";display:block;height:3px;background:var(--green)}
+.menu span::before{transform:translateY(-8px)}.menu span::after{transform:translateY(5px)}
+
+/* الواجهة الأولى: لوحة محل يكتبها الزائر */
+.hero{background:var(--green);color:#fff}
+.hero .wrap{display:grid;grid-template:"say scene" auto "try scene" 1fr/minmax(0,5fr) minmax(0,7fr);gap:22px clamp(32px,5vw,76px);padding-block:clamp(32px,4.5vw,64px)}
+.say{grid-area:say;align-self:end}.try{grid-area:try;align-content:start}
+.hero h1{font-size:clamp(32px,4.2vw,56px);line-height:1.35}
+.hero p{margin-top:14px;color:#D5E3E0;max-width:32em}
+.try{gap:12px}
+.try input{font-size:19px;font-weight:600;min-height:58px;border-color:#fff;unicode-bidi:plaintext;color:var(--ink)}
+.try .row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.looks{display:flex;gap:8px}
+.looks button{width:44px;height:44px;border:3px solid var(--green);outline:2px solid #5C8583;border-radius:6px;cursor:pointer;background:var(--a)}
+.looks [aria-pressed=true]{outline:3px solid #fff}
+.looks button:focus-visible{outline:3px solid var(--gold)}
+[data-look=teal]{--a:#12758F}[data-look=red]{--a:#C01820}[data-look=green]{--a:#128047}[data-look=purple]{--a:#7A2BB0}
+.switch{display:flex;align-items:center;gap:10px;min-height:44px;border:0;background:none;color:#fff;font:500 16px var(--display);cursor:pointer}
+.switch span{width:54px;height:30px;padding:4px;border-radius:15px;background:#5C8583;transition:background .2s}
+.switch span::before{content:"";display:block;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s}
+.switch[aria-checked=true] span{background:var(--gold)}
+.switch[aria-checked=true] span::before{transform:translateX(-24px)}
+form.try .btn{justify-self:stretch;margin-top:6px;background:var(--gold);color:var(--green-deep)}
+form.try .btn:hover{background:#E8C24A}
+
+/* إطار الشعار المفتوح والنقطة الذهبية */
+.frame{grid-area:scene;position:relative;padding:20px 0 20px 20px;align-self:center}
+.frame::before{content:"";position:absolute;inset-block:0;inset-inline:30% 0;border:5px solid var(--gold);border-inline-start:0;border-radius:26px 0 0 26px}
+.frame::after{content:"";position:absolute;width:26px;height:26px;background:var(--gold);transform:rotate(45deg);border-radius:4px;top:-10px;inset-inline-start:calc(30% - 44px)}
+.scene{position:relative;z-index:1;isolation:isolate;overflow:hidden;aspect-ratio:5/3;border-radius:6px;background:#10252B;
+  --board:polygon(9.4% 23.6%,20% 20.2%,28% 18%,42% 16.2%,55% 15.5%,70% 15.4%,85.2% 16.1%,93.2% 58.1%,80% 57.8%,65% 57.7%,50% 58.8%,38% 60.6%,20% 63.3%,2.300% 65.8%)}
+.scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tint,.off{position:absolute;inset:0;clip-path:var(--board);pointer-events:none}
+.tint{background:var(--a);mix-blend-mode:color;opacity:0;transition:background .3s}
+.custom .tint{opacity:.92}.custom[data-look=teal] .tint{opacity:0}
+.off{background:#0B1A20;opacity:.82;transition:opacity .25s}
+.lit .off{opacity:0}
+.start.lit .off{animation:strike 1.3s steps(1) both}
+@keyframes strike{0%,14%,34%,40%{opacity:.82}9%,27%,55%,100%{opacity:0}}
+/* سطح بزاوية اللوحة نفسها، بإحداثيات الصورة 1600×960 */
+.plane{position:absolute;left:0;top:0;width:1600px;height:960px;transform-origin:0 0;direction:ltr;visibility:hidden}
+.custom .plane{visibility:visible}
+.face{position:absolute;left:0;top:0;width:1000px;height:300px;display:grid;place-items:center;transform-origin:0 0;transform:matrix3d(1.118737,-0.05872947,0,-8.436459e-06,-0.3181283,0.8270615,0,-0.0004116927,0,0,1,0,205,262,0,1)}
+#sign-text{white-space:nowrap;font:800 100px/1.5 var(--display);color:#F6F8FF}
+@media(max-width:980px){
+  .hero .wrap{grid-template:"say" auto "scene" auto "try" auto/minmax(0,1fr);gap:20px;padding-block:26px 40px}
+  .frame{padding:14px 0 14px 14px}.frame::before{border-width:4px}.frame::after{width:20px;height:20px;top:-8px}
+}
+
+/* الأرقام */
+.stats{background:var(--green-deep);color:#fff}
+.stats dl{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;padding-block:30px}
+.stats div{display:flex;flex-direction:column-reverse}
+.stats dd{font:700 clamp(30px,3.4vw,44px)/1.25 var(--display);color:var(--gold)}
+.stats dt{color:#D5E3E0}
+
+/* الأعمال */
+.work{padding-block:clamp(64px,8vw,112px)}
+.work .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px 48px;margin-bottom:36px}
+.work .head p{color:var(--soft);max-width:34em;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:34px 22px}
+.item{grid-column:span 4;display:flex;flex-direction:column}
+[src*=start-bag]{object-position:50% 85%}[src*=coffee]{object-position:72% 60%}[src*=rosana]{object-position:50% 60%}
+.w7{grid-column:span 7}.w5{grid-column:span 5}
+.item button{display:block;width:100%;padding:0;border:0;background:var(--mist);cursor:zoom-in;overflow:hidden;border-radius:6px}
+.item img{width:100%;height:clamp(240px,31vw,410px);object-fit:cover;transition:transform .5s}
+.w4 img{height:clamp(260px,32vw,425px)}
+.item button:hover img{transform:scale(1.025)}
+.item figcaption{padding-top:10px;line-height:1.5}
+.item b{display:block;font:600 18px/1.5 var(--display)}
+.item span{color:var(--soft);font-size:16px}
+
+/* الخدمات */
+.services{background:var(--mist)}
+.services .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(36px,5vw,80px);padding-block:clamp(64px,8vw,112px);align-items:start}
+.services ul{list-style:none;padding:0;margin-top:28px}
+.services li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:6px 28px;padding:22px 0;border-top:1.5px solid var(--line);align-items:baseline}
+.services h3{font-size:22px}
+.services li p{color:var(--soft)}
+.services figure{position:sticky;top:104px}
+.services figure img{border-radius:6px;width:100%}
+.services figcaption{color:var(--soft);font-size:16px;padding-top:10px}
+
+/* لماذا */
+.why{background:var(--green);color:#fff}
+.why .wrap{padding-block:clamp(60px,7vw,96px)}
+.why ul{list-style:none;padding:0;margin-top:36px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
+.why li::before{content:"";display:block;width:16px;height:16px;margin:4px 4px 20px;background:var(--gold);transform:rotate(45deg);border-radius:3px}
+.why h3{font-size:20px;margin-bottom:6px}
+.why li p{color:#D5E3E0}
+
+/* الشركاء */
+.partners .wrap{padding-block:clamp(56px,7vw,88px)}
+.partners h2{font-size:clamp(26px,3vw,36px)}
+.partners ul{list-style:none;padding:0;margin-top:30px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px 44px;align-items:center}
+.partners img{width:100%;height:76px;object-fit:contain}
+
+/* التواصل */
+.contact{background:var(--mist)}
+.contact .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,6vw,96px);padding-block:clamp(64px,8vw,112px)}
+.contact .lead{margin:14px 0 26px;color:var(--soft)}
+.contact address{font-style:normal;margin-top:34px;display:grid;gap:16px}
+.contact address b{display:block;font:600 16px var(--display)}
+form{display:grid;gap:18px}
+label{display:grid;gap:6px;font:600 16px var(--display)}
+input,textarea{width:100%;min-height:52px;padding:11px 15px;border:1.5px solid #8FA5A0;border-radius:4px;background:#fff;font:400 17px/1.6 var(--body);text-align:right}
+textarea{min-height:150px;resize:vertical}
+form .btn{background:var(--green);color:#fff;justify-self:start}
+form .btn:hover{background:var(--teal)}
+form .btn:disabled{opacity:.6;cursor:wait}
+#form-status{min-height:1.75em;font-weight:600}
+#form-status.bad{color:#A11B1B}
+
+/* التذييل */
+footer{background:var(--green-deep);color:#D5E3E0}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px 40px;align-items:center;padding-block:40px}
+footer .mark{width:78px}
+footer p{flex:1 1 280px}
+footer .social{display:flex;gap:10px}
+footer .social a{width:46px;height:46px;display:grid;place-items:center;border:1.5px solid #3D6666;border-radius:4px}
+footer .social a:hover{background:var(--gold);border-color:var(--gold);color:var(--green-deep)}
+footer svg,.wa svg{width:22px;height:22px;fill:currentColor}
+.wa{position:fixed;z-index:15;inset-inline-end:20px;bottom:20px;width:58px;height:58px;border-radius:50%;background:#1FA855;color:#fff;display:grid;place-items:center;box-shadow:0 6px 18px rgb(2 43 43/.35)}
+.wa svg{width:32px;height:32px}
+
+.wa{transition:opacity .2s,visibility .2s}.wa.away{opacity:0;visibility:hidden}
+
+/* عارض الصور */
+dialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;background:var(--green-deep);color:#fff}
+dialog[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+dialog::backdrop{background:var(--green-deep)}
+dialog .pic{display:grid;place-items:center;padding:20px 20px 0;min-height:0}
+dialog .pic img{max-width:100%;max-height:100%;min-height:0;object-fit:contain}
+dialog .bar{display:flex;align-items:center;gap:10px;padding:16px 20px}
+dialog .bar p{flex:1;line-height:1.5}
+dialog .bar b{display:block;font-family:var(--display)}
+dialog button{width:48px;height:48px;border:1.5px solid #3D6666;border-radius:4px;background:none;cursor:pointer;display:grid;place-items:center}
+dialog button:hover{background:var(--gold);color:var(--green-deep)}
+dialog button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.5}
+
+@media(max-width:980px){
+  .menu{display:block}
+  .top .wrap{gap:12px;height:68px}
+  .top .btn{margin-inline-start:auto}
+  .top nav{display:none;position:absolute;inset:68px 0 auto;background:var(--paper);flex-direction:column;gap:0;padding:8px var(--pad) 20px;border-bottom:1px solid var(--line)}
+  .top nav.open{display:flex}
+  .top nav a{padding:13px 0;font-size:18px}
+  .services .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}
+  .services figure{position:static}
+  .why ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .partners ul{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:600px){
+  body{font-size:16px}
+  .top .logo img{height:36px}
+  .stats dl{grid-template-columns:repeat(3,1fr);gap:22px 12px}
+  .grid{gap:24px 12px}
+  .item{grid-column:span 12}.item.half{grid-column:span 6}
+  .item img{height:auto;aspect-ratio:4/3}.w4 img{aspect-ratio:1}.half img{aspect-ratio:3/4}
+  .item b{font-size:16px}.item span{font-size:14px}
+  .services li{grid-template-columns:minmax(0,1fr)}
+  .partners ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .partners img{height:60px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
