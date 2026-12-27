@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400..800&amp;display=swap">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -71,7 +71,7 @@
 <header class="top">
   <div class="wrap">
     <a class="logo" href="#home"><img src="assets/logo-nav.webp" width="300" height="106" alt="IKRA اقرأ - الصفحة الرئيسية"></a>
-    <nav id="nav" aria-label="القائمة"><a href="#work">أعمالنا</a><a href="#services">خدماتنا</a><a href="#about">من نحن</a><a href="#quote">اطلب سعرك</a></nav>
+    <nav id="nav" aria-label="القائمة"><a href="#work">أعمالنا</a><a href="#services">خدماتنا</a><a href="#about">من نحن</a></nav>
     <a class="lang" href="en.html" lang="en" hreflang="en" aria-label="English version">EN</a>
     <a class="btn" href="#quote">اطلب عرض سعر</a>
     <button class="menu" type="button" aria-label="القائمة" aria-controls="nav" aria-expanded="false"><span></span></button>
@@ -82,7 +82,7 @@
 <section class="hero" id="home">
   <div class="intro wrap">
     <h1>كل ما يراه الناس من علامتك، نصنعه نحن</h1>
-    <div><p>تصميم وطباعة وتنفيذ وتركيب، من دمشق وغازي عنتاب.</p><p class="lic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500 20 6v6c0 5-3.500 8.300-8 9.700C7.500 20.300 4 17 4 12V6Zm-3.700 9.300 2.700 2.700 4.800-5.200"/></svg>شركة مرخّصة في سوريا وتركيا</p></div>
+    <p class="lic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500 20 6v6c0 5-3.500 8.300-8 9.700C7.500 20.300 4 17 4 12V6Zm-3.700 9.300 2.700 2.700 4.800-5.200"/></svg>شركة مرخّصة في سوريا وتركيا</p>
   </div>
   <div class="hall" id="services" aria-label="خدماتنا">
     <article class="pane on" style="--p:50% 38%">
@@ -176,33 +176,16 @@
 
 <section class="quote" id="quote">
   <div class="wrap">
-    <div class="head"><h2>اطلب سعرك بأقل من دقيقة</h2><p>اختر ما تحتاجه، وتصلنا رسالة واتساب جاهزة بكل التفاصيل.</p></div>
-    <form class="ticket" id="quote-form">
-      <div class="fields">
-        <fieldset class="pick"><legend>ماذا تحتاج؟</legend><label><input type="radio" name="service" value="اللوحات الإعلانية" data-i="0" checked><span><i class="sico" data-s="sign"></i>اللوحات الإعلانية</span></label><label><input type="radio" name="service" value="الطباعة الرقمية" data-i="1"><span><i class="sico" data-s="print"></i>الطباعة الرقمية</span></label><label><input type="radio" name="service" value="الهوية البصرية" data-i="2"><span><i class="sico" data-s="brand"></i>الهوية البصرية</span></label><label><input type="radio" name="service" value="العبوات والتغليف" data-i="3"><span><i class="sico" data-s="box"></i>العبوات والتغليف</span></label><label><input type="radio" name="service" value="المطبوعات" data-i="4"><span><i class="sico" data-s="paper"></i>المطبوعات</span></label><label><input type="radio" name="service" value="المعارض والفعاليات" data-i="5"><span><i class="sico" data-s="stand"></i>المعارض والفعاليات</span></label></fieldset>
-        <fieldset class="size" id="size"><legend>المقاس بالسنتيمتر</legend><label>العرض<input id="q-w" type="number" inputmode="numeric" min="1" max="5000" value="300"></label><span aria-hidden="true">×</span><label>الارتفاع<input id="q-h" type="number" inputmode="numeric" min="1" max="5000" value="100"></label></fieldset>
-        <fieldset class="qty"><legend>الكمية</legend><button type="button" data-d="-1" aria-label="أقل">−</button><input id="q-n" type="number" inputmode="numeric" min="1" value="1" aria-label="الكمية"><button type="button" data-d="1" aria-label="أكثر">+</button></fieldset>
-        <fieldset class="seg"><legend>التصميم</legend><label><input type="radio" name="design" value="عندي تصميم جاهز"><span>عندي تصميم جاهز</span></label><label><input type="radio" name="design" value="أحتاج تصميماً" checked><span>أحتاج تصميماً</span></label></fieldset>
-        <fieldset class="seg"><legend>المدينة</legend><label><input type="radio" name="city" value="دمشق" checked><span>دمشق</span></label><label><input type="radio" name="city" value="غازي عنتاب"><span>غازي عنتاب</span></label><label><input type="radio" name="city" value="مدينة أخرى"><span>مدينة أخرى</span></label></fieldset>
-        <label class="check" id="inst-row"><input type="checkbox" id="q-inst" checked><span>أحتاج تركيباً في الموقع</span></label>
-        <label class="wide">ملاحظات<textarea id="q-note" rows="2" placeholder="مثال: لوحة مضيئة لواجهة محل بالطابق الأرضي"></textarea></label>
-      </div>
-      <div class="stub">
-        <div class="stubhead"><img src="assets/logo-foot.webp" width="170" height="156" alt=""><b>بطاقة طلب</b></div>
-        <div class="sheet" id="sheet" aria-hidden="true"><i></i><span></span></div>
-        <dl id="sum" aria-live="polite"></dl>
-        <a class="btn" id="q-wa" href="https://wa.me/963995500610?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%D9%83%D9%85." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.200-1.400A10 10 0 1 0 12 2zm0 18.200c-1.500 0-3-.4-4.200-1.200l-.3-.2-3.100.8.8-3-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-2.300-.9-3.700-3-.1-.3 0-.4.1-.5l.6-.7c.1-.2.1-.3 0-.5l-.8-1.900c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.300-.8.8-1 1.900-.6 3 .5 1.300 2 3.700 4.600 4.900 1.900.8 2.500.7 3.100.6.700-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.2-1.200-.1-.1-.3-.2-.5-.3z"/></svg>أرسل الطلب على واتساب</a>
-        <button type="button" class="alt" id="q-mail" aria-expanded="false" aria-controls="mailbox">أو أرسله بالبريد</button>
-        <div id="mailbox" hidden>
-          <label>الاسم الكامل<input type="text" name="name" autocomplete="name" required></label>
-          <label>رقم الهاتف<input type="tel" name="phone" autocomplete="tel" required></label>
-          <label>البريد الإلكتروني<input type="email" name="email" autocomplete="email" required></label>
-          <input type="hidden" name="message" id="q-msg">
-          <button class="btn" type="submit">أرسل بالبريد</button>
-        </div>
-        <p id="form-status" role="status"></p>
-      </div>
-    </form>
+    <h2>اطلب سعرك على واتساب</h2>
+    <p>اختر الخدمة، ونرد عليك بالسعر.</p>
+    <div class="choose">
+      <a href="https://wa.me/963995500610?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%3A%20%D8%A7%D9%84%D9%84%D9%88%D8%AD%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D9%8A%D8%A9" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.200-1.400A10 10 0 1 0 12 2zm0 18.200c-1.500 0-3-.4-4.200-1.200l-.3-.2-3.100.8.8-3-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-2.300-.9-3.700-3-.1-.3 0-.4.1-.5l.6-.7c.1-.2.1-.3 0-.5l-.8-1.900c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.300-.8.8-1 1.900-.6 3 .5 1.300 2 3.700 4.600 4.900 1.900.8 2.500.7 3.100.6.700-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.2-1.200-.1-.1-.3-.2-.5-.3z"/></svg>اللوحات الإعلانية</a>
+      <a href="https://wa.me/963995500610?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%3A%20%D8%A7%D9%84%D8%B7%D8%A8%D8%A7%D8%B9%D8%A9%20%D8%A7%D9%84%D8%B1%D9%82%D9%85%D9%8A%D8%A9" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.200-1.400A10 10 0 1 0 12 2zm0 18.200c-1.500 0-3-.4-4.200-1.200l-.3-.2-3.100.8.8-3-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-2.300-.9-3.700-3-.1-.3 0-.4.1-.5l.6-.7c.1-.2.1-.3 0-.5l-.8-1.900c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.300-.8.8-1 1.900-.6 3 .5 1.300 2 3.700 4.600 4.900 1.900.8 2.500.7 3.100.6.700-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.2-1.200-.1-.1-.3-.2-.5-.3z"/></svg>الطباعة الرقمية</a>
+      <a href="https://wa.me/963995500610?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%3A%20%D8%A7%D9%84%D9%87%D9%88%D9%8A%D8%A9%20%D8%A7%D9%84%D8%A8%D8%B5%D8%B1%D9%8A%D8%A9" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.200-1.400A10 10 0 1 0 12 2zm0 18.200c-1.500 0-3-.4-4.200-1.200l-.3-.2-3.100.8.8-3-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-2.300-.9-3.700-3-.1-.3 0-.4.1-.5l.6-.7c.1-.2.1-.3 0-.5l-.8-1.900c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.300-.8.8-1 1.900-.6 3 .5 1.300 2 3.700 4.600 4.900 1.900.8 2.500.7 3.100.6.700-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.2-1.200-.1-.1-.3-.2-.5-.3z"/></svg>الهوية البصرية</a>
+      <a href="https://wa.me/963995500610?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%3A%20%D8%A7%D9%84%D8%B9%D8%A8%D9%88%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D8%AA%D8%BA%D9%84%D9%8A%D9%81" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.200-1.400A10 10 0 1 0 12 2zm0 18.200c-1.500 0-3-.4-4.200-1.200l-.3-.2-3.100.8.8-3-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-2.300-.9-3.700-3-.1-.3 0-.4.1-.5l.6-.7c.1-.2.1-.3 0-.5l-.8-1.900c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.300-.8.8-1 1.900-.6 3 .5 1.300 2 3.700 4.600 4.900 1.900.8 2.500.7 3.100.6.700-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.2-1.200-.1-.1-.3-.2-.5-.3z"/></svg>العبوات والتغليف</a>
+      <a href="https://wa.me/963995500610?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%3A%20%D8%A7%D9%84%D9%85%D8%B7%D8%A8%D9%88%D8%B9%D8%A7%D8%AA" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.200-1.400A10 10 0 1 0 12 2zm0 18.200c-1.500 0-3-.4-4.200-1.200l-.3-.2-3.100.8.8-3-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-2.300-.9-3.700-3-.1-.3 0-.4.1-.5l.6-.7c.1-.2.1-.3 0-.5l-.8-1.900c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.300-.8.8-1 1.900-.6 3 .5 1.300 2 3.700 4.600 4.900 1.900.8 2.500.7 3.100.6.700-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.2-1.200-.1-.1-.3-.2-.5-.3z"/></svg>المطبوعات</a>
+      <a href="https://wa.me/963995500610?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%3A%20%D8%A7%D9%84%D9%85%D8%B9%D8%A7%D8%B1%D8%B6%20%D9%88%D8%A7%D9%84%D9%81%D8%B9%D8%A7%D9%84%D9%8A%D8%A7%D8%AA" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.200-1.400A10 10 0 1 0 12 2zm0 18.200c-1.500 0-3-.4-4.200-1.200l-.3-.2-3.100.8.8-3-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-2.300-.9-3.700-3-.1-.3 0-.4.1-.5l.6-.7c.1-.2.1-.3 0-.5l-.8-1.900c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.300-.8.8-1 1.900-.6 3 .5 1.300 2 3.700 4.600 4.900 1.900.8 2.500.7 3.100.6.700-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.2-1.200-.1-.1-.3-.2-.5-.3z"/></svg>المعارض والفعاليات</a>
+    </div>
   </div>
 </section>
 </main>
@@ -235,6 +218,6 @@
     <button class="close" type="button" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
   </div>
 </dialog>
-<script defer src="script.js?v=7"></script>
+<script defer src="script.js?v=9"></script>
 </body>
 </html>
