@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400..800&amp;display=swap">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=7">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -80,39 +80,47 @@
 
 <main>
 <section class="hero" id="home">
-  <div class="wrap">
-    <div class="say">
-      <h1>Type your business name and see your full identity</h1>
-      <p>We design your sign, identity and print, then produce and install it all.</p>
-      <p class="lic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500 20 6v6c0 5-3.500 8.300-8 9.700C7.500 20.300 4 17 4 12V6Zm-3.700 9.300 2.700 2.700 4.800-5.200"/></svg>Licensed in Syria and Türkiye</p>
-    </div>
-    <div class="frame">
-      <div class="scene start" id="scene" data-look="teal">
-        <div class="track" id="track" tabindex="0" aria-label="Your identity on products, swipe to browse">
-          <section class="slide sign" data-item="Shop sign" aria-label="Shop sign">
-            <img src="assets/sign.webp" srcset="assets/sign-s.webp 760w, assets/sign.webp 1280w" sizes="(max-width:980px) 94vw, 54vw" width="1280" height="768" alt="The illuminated IKRA sign on our Damascus office" fetchpriority="high">
-            <img class="blank" id="blank" alt="" hidden>
-            <div class="tint"></div>
-            <div class="plane"><div class="f3 board" style="width:1200px;height:330px;transform:matrix3d(0.929579,-0.065094,0,-3.84128e-05,-0.32089,0.82049,0,-0.000429067,0,0,1,0,178,246,0,1)"><i class="edge"></i><div class="lock row" data-w="1040" data-h="236"><i class="ico"></i><span class="tx"><b class="nm" dir="auto" id="sign-text"></b><small class="tg"></small></span></div></div></div>
-            <div class="off"></div>
-            <button class="pull" type="button" aria-label="Turn the shop sign on or off"></button>
-          </section>
-        </div>
-        <div class="shine"></div>
-      </div>
-      <div class="things" id="things" role="group" aria-label="Your identity on products, swipe to browse"></div>
-    </div>
-    <form class="try" id="try">
-      <label for="shop-name">Your business name</label>
-      <input id="shop-name" type="text" maxlength="22" autocomplete="off" placeholder="For example: Noor Jewelry">
-      <div class="kinds" id="kinds" role="group" aria-label="Type of business"></div>
-      <div class="row">
-        <div class="looks" role="group" aria-label="Brand color"><button type="button" data-look="teal" aria-pressed="true" aria-label="Teal"></button><button type="button" data-look="wine" aria-pressed="false" aria-label="Burgundy"></button><button type="button" data-look="green" aria-pressed="false" aria-label="Green"></button><button type="button" data-look="black" aria-pressed="false" aria-label="Black"></button></div>
-        <button type="button" class="switch" id="light" role="switch" aria-checked="true"><span></span>Lighting</button>
-      </div>
-      <div class="fonts" role="group" aria-label="Sign letter style"><button type="button" data-font="raised" aria-pressed="true">Raised</button><button type="button" data-font="neon" aria-pressed="false">Neon</button><button type="button" data-font="gold" aria-pressed="false">Gold</button></div>
-      <a class="btn" id="order" href="https://wa.me/963995500610?text=Hello%2C%20I%20would%20like%20to%20get%20in%20touch." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.200-1.400A10 10 0 1 0 12 2zm0 18.200c-1.500 0-3-.4-4.200-1.200l-.3-.2-3.100.8.8-3-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-2.300-.9-3.700-3-.1-.3 0-.4.1-.5l.6-.7c.1-.2.1-.3 0-.5l-.8-1.900c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.300-.8.8-1 1.900-.6 3 .5 1.300 2 3.700 4.600 4.900 1.900.8 2.500.7 3.100.6.700-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.2-1.200-.1-.1-.3-.2-.5-.3z"/></svg>Order it on WhatsApp</a>
-    </form>
+  <div class="intro wrap">
+    <h1>Everything people see of your brand, we make</h1>
+    <div><p>Design, print, production and installation, from Damascus and Gaziantep.</p><p class="lic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500 20 6v6c0 5-3.500 8.300-8 9.700C7.500 20.300 4 17 4 12V6Zm-3.700 9.300 2.700 2.700 4.800-5.200"/></svg>Licensed in Syria and Türkiye</p></div>
+  </div>
+  <div class="hall" id="services" aria-label="Services">
+    <article class="pane on" style="--p:50% 38%">
+      <img src="assets/sign.webp" alt="The sign on our Damascus office" fetchpriority="high" decoding="async">
+      <h2><button type="button" aria-expanded="true" aria-controls="pane0">Signs</button></h2>
+      <div class="tell" id="pane0"><p>Indoor and outdoor signs in any size, from raised letters to illuminated boxes.</p><a class="ask" href="#quote" data-service="0">Get a price for this</a></div>
+      <small>The sign on our Damascus office</small>
+    </article>
+    <article class="pane" style="--p:40% 50%">
+      <img src="assets/printer.webp" alt="Perforated vinyl on our own printer" loading="lazy" decoding="async">
+      <h2><button type="button" aria-expanded="false" aria-controls="pane1">Large-format printing</button></h2>
+      <div class="tell" id="pane1"><p>Wide prints on vinyl, banner and roll-ups in high quality.</p><a class="ask" href="#quote" data-service="1">Get a price for this</a></div>
+      <small>Perforated vinyl on our own printer</small>
+    </article>
+    <article class="pane" style="--p:50% 50%">
+      <img src="assets/work/moa.webp" alt="Moa Coffee Shop identity" loading="lazy" decoding="async">
+      <h2><button type="button" aria-expanded="false" aria-controls="pane2">Brand identity</button></h2>
+      <div class="tell" id="pane2"><p>Logos and complete identities for companies and shops.</p><a class="ask" href="#quote" data-service="2">Get a price for this</a></div>
+      <small>Moa Coffee Shop identity</small>
+    </article>
+    <article class="pane" style="--p:52% 58%">
+      <img src="assets/work/rosana.webp" alt="Rosana olive oil tin" loading="lazy" decoding="async">
+      <h2><button type="button" aria-expanded="false" aria-controls="pane3">Packaging</button></h2>
+      <div class="tell" id="pane3"><p>Boxes, bags and labels for food and consumer products, ready to print.</p><a class="ask" href="#quote" data-service="3">Get a price for this</a></div>
+      <small>Rosana olive oil tin</small>
+    </article>
+    <article class="pane" style="--p:50% 45%">
+      <img src="assets/work/almarai-notebooks.webp" alt="Almarai notebooks" loading="lazy" decoding="async">
+      <h2><button type="button" aria-expanded="false" aria-controls="pane4">Print</button></h2>
+      <div class="tell" id="pane4"><p>Brochures, catalogs, business cards, notebooks and stickers.</p><a class="ask" href="#quote" data-service="4">Get a price for this</a></div>
+      <small>Almarai notebooks</small>
+    </article>
+    <article class="pane" style="--p:50% 88%">
+      <img src="assets/work/start-bag.webp" alt="Start Network conference bag" loading="lazy" decoding="async">
+      <h2><button type="button" aria-expanded="false" aria-controls="pane5">Exhibitions and events</button></h2>
+      <div class="tell" id="pane5"><p>Exhibition booths and stands designed and built around your brand.</p><a class="ask" href="#quote" data-service="5">Get a price for this</a></div>
+      <small>Start Network conference bag</small>
+    </article>
   </div>
 </section>
 
@@ -153,21 +161,6 @@
         <figcaption><span class="cap"><b><bdi>Scientific Startups Summit</bdi></b><span>Award plaques</span></span><span class="chips" aria-hidden="true"><i style="background:#1B2340"></i><i style="background:#C9A24B"></i><i style="background:#E9D9A8"></i><i style="background:#3E3123"></i></span></figcaption>
       </figure>
     </div>
-  </div>
-</section>
-
-<section class="services" id="services">
-  <div class="wrap">
-    <h2>What can we make for you?</h2>
-    <div class="menu6" id="menu6">
-      <div class="svc on"><h3><button type="button" aria-expanded="true" aria-controls="svc0" data-img="assets/sign.webp" data-cap="The sign on our Damascus office">Signs</button></h3><div class="more" id="svc0"><div><p>Indoor and outdoor signs in any size, from raised letters to illuminated boxes.</p><a class="ask" href="#quote" data-service="0">Get a price for this</a></div></div></div>
-      <div class="svc"><h3><button type="button" aria-expanded="false" aria-controls="svc1" data-img="assets/printer.webp" data-cap="Perforated vinyl on our own printer">Large-format printing</button></h3><div class="more" id="svc1"><div><p>Wide prints on vinyl, banner and roll-ups in high quality.</p><a class="ask" href="#quote" data-service="1">Get a price for this</a></div></div></div>
-      <div class="svc"><h3><button type="button" aria-expanded="false" aria-controls="svc2" data-img="assets/work/moa.webp" data-cap="Moa Coffee Shop identity">Brand identity</button></h3><div class="more" id="svc2"><div><p>Logos and complete identities for companies and shops.</p><a class="ask" href="#quote" data-service="2">Get a price for this</a></div></div></div>
-      <div class="svc"><h3><button type="button" aria-expanded="false" aria-controls="svc3" data-img="assets/work/rosana.webp" data-cap="Rosana olive oil tin">Packaging</button></h3><div class="more" id="svc3"><div><p>Boxes, bags and labels for food and consumer products, ready to print.</p><a class="ask" href="#quote" data-service="3">Get a price for this</a></div></div></div>
-      <div class="svc"><h3><button type="button" aria-expanded="false" aria-controls="svc4" data-img="assets/work/almarai-notebooks.webp" data-cap="Almarai notebooks">Print</button></h3><div class="more" id="svc4"><div><p>Brochures, catalogs, business cards, notebooks and stickers.</p><a class="ask" href="#quote" data-service="4">Get a price for this</a></div></div></div>
-      <div class="svc"><h3><button type="button" aria-expanded="false" aria-controls="svc5" data-img="assets/work/start-bag.webp" data-cap="Start Network conference bag">Exhibitions and events</button></h3><div class="more" id="svc5"><div><p>Exhibition booths and stands designed and built around your brand.</p><a class="ask" href="#quote" data-service="5">Get a price for this</a></div></div></div>
-    </div>
-    <figure><img id="svc-img" src="assets/sign.webp" width="1280" height="768" alt="" loading="lazy"><figcaption id="svc-cap">The sign on our Damascus office</figcaption></figure>
   </div>
 </section>
 
@@ -254,6 +247,6 @@
     <button class="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
   </div>
 </dialog>
-<script defer src="script.js?v=3"></script>
+<script defer src="script.js?v=7"></script>
 </body>
 </html>
