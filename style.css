@@ -154,7 +154,7 @@ fieldset{border:0;padding:0}
 
 /* الأرقام: شريط قياس */
 .tape{background:#E4B93A;color:#241C04;border-block:1px solid #8D6D13;background-image:repeating-linear-gradient(90deg,#241C04 0 2px,transparent 2px 80px),repeating-linear-gradient(90deg,#241C04 0 1.5px,transparent 1.5px 16px),repeating-linear-gradient(90deg,#241C04 0 1.5px,transparent 1.5px 80px);background-size:100% 22px,100% 11px,100% 100%;background-position:0 0,0 0,0 -200px;background-repeat:no-repeat}
-.tape dl{display:grid;grid-template-columns:repeat(5,auto);justify-content:space-between;gap:16px 28px;padding-block:36px 18px}
+.tape dl{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:16px 20px;padding-block:36px 18px}
 .tape div{display:flex;flex-direction:column-reverse}
 .tape dd{font:800 clamp(30px,3.6vw,48px)/1.15 var(--display)}
 .tape dt{font-weight:500}
@@ -303,7 +303,7 @@ dialog button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-wi
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto;gap:12px}.item{grid-area:auto}.i1,.i4,.i5,.i6,.i7{grid-column:1/-1}
   .item button{aspect-ratio:1;flex:none}.i1 button{aspect-ratio:5/6}:is(.i4,.i5,.i6,.i7) button{aspect-ratio:3/2}
   .item figcaption{padding:10px 12px}:is(.i2,.i3,.i5) .chips{display:none}
-  .tape dl{grid-template-columns:repeat(3,auto)}
+  .tape dt{font-size:14px;line-height:1.5}
 }
 @media(max-width:600px){
   .top .logo img{height:34px}.top .btn{display:none}.things button{font-size:14px}.kinds button{font-size:12px;min-height:66px}
